@@ -36,9 +36,15 @@ export default function HomePage() {
     <>
       <section className="hero reveal">
         <div>
-          <p className="eyebrow">The Real Paradigm</p>
+          <p className="eyebrow">🐧 The Real Paradigm • Linux Profile</p>
           <h1>Understanding <span className="gradient">Cybertechnology</span>, step by step.</h1>
           <p className="motto">“Let people believe that the Great Paradigm has come.”</p>
+          <div className="linux-terminal" aria-label="Linux profile of Garang">
+            <p><span className="term-user">garang@paradigm</span>:<span className="term-path">~</span>$ whoami</p>
+            <p className="term-out">Garang Gong Guet Garang — Founder, The Real Paradigm</p>
+            <p><span className="term-user">garang@paradigm</span>:<span className="term-path">~</span>$ ./learn --linux --cyber --offline</p>
+            <p className="term-out">🐧 Linux • Kali • Networking • AI Defence • Offline Study</p>
+          </div>
           <p className="hero-text">
             Our money, messages, photos and work now live on connected phones and computers.
             Cybertechnology is how those networks work — and cybersecurity is how we protect

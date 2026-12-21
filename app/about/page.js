@@ -18,6 +18,11 @@ export default function AboutPage() {
       <section className="block">
         <div className="grid">
           <article className="card reveal">
+            <div className="card-icon" aria-hidden="true">🐧</div>
+            <h3>Founder — Garang Gong Guet Garang</h3>
+            <p>The Real Paradigm was founded by Garang Gong Guet Garang of Bor, South Sudan, to help ordinary people learn Linux, computers and cybertechnology step by step, even offline.</p>
+          </article>
+          <article className="card reveal">
             <div className="card-icon" aria-hidden="true">🛡</div>
             <h3>The idea</h3>
             <p>
