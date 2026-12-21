@@ -125,7 +125,11 @@ function Chat() {
         />
         <button type="submit" className="btn btn-primary">Ask</button>
       </form>
-      <p className="app-note">Practice assistant: answers come from knowledge inside this app. Always check important facts.</p>
+      <p className="app-note">Practice assistant: answers come from knowledge inside this app, offline and free. Always check important facts.</p>
+      <div className="cta-row">
+        <a className="btn btn-primary" href="https://muse.ai" target="_blank" rel="noreferrer">💬 Ask Muse — real AI, free to open</a>
+      </div>
+      <p className="app-note">Want a deeper answer than this offline assistant? Tap Ask Muse and ask Muse directly. Needs internet.</p>
     </div>
   );
 }

@@ -57,6 +57,7 @@ export default function HomePage() {
             <Link className="btn btn-ghost" href="/commands">⌨ Computer Commands</Link>
             <Link className="btn btn-ghost" href="/study">📚 Offline Self Learning</Link>
             <Link className="btn btn-ghost" href="/learn">Start Learning</Link>
+            <a className="btn btn-ghost" href="https://muse.ai" target="_blank" rel="noreferrer">💬 Ask Muse</a>
           </div>
         </div>
         <OrbitArt />
