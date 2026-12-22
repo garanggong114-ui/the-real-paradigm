@@ -1,10 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { techTopics, techCategories } from "@/lib/technology";
 
 export default function TechnologyExplorer() {
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
+  // Arriving from the global search bar: /technology?q=Python
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q !== null) setQuery(q);
+  }, [searchParams]);
   const [category, setCategory] = useState("All");
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();

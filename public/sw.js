@@ -1,7 +1,7 @@
 /* The Real Paradigm — offline-first service worker.
    All content is local (no external fonts/images/APIs), so caching the
    app shell + pages makes the whole learning app work without internet. */
-const VERSION = "paradigm-v1";
+const VERSION = "paradigm-v2-search";
 const PAGES = [
   "/", "/assistant", "/ai", "/basics", "/commands", "/machine-learning",
   "/technology", "/future", "/learn", "/study", "/about",

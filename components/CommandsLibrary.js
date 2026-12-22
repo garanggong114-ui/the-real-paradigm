@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { commands, commandCategories } from "@/lib/commands";
 
 function safetyClass(safety) {
@@ -11,7 +12,13 @@ function safetyClass(safety) {
 }
 
 export default function CommandsLibrary() {
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
+  // Arriving from the global search bar: /commands?q=git+push
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q !== null) setQuery(q);
+  }, [searchParams]);
   const [category, setCategory] = useState("All");
   const [copied, setCopied] = useState("");
 

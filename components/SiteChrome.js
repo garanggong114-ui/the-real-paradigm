@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import GlobalSearch from "@/components/GlobalSearch";
 
 const tabs = [
   ["/", "Home"],
@@ -40,6 +41,7 @@ export function Header() {
           </Link>
         ))}
       </nav>
+      <GlobalSearch variant="header" />
     </header>
   );
 }
@@ -70,9 +72,9 @@ export function PageHero({ eyebrow, title, text }) {
   );
 }
 
-export function TopicCard({ icon, title, text, horizon }) {
+export function TopicCard({ icon, title, text, horizon, id }) {
   return (
-    <article className="card reveal">
+    <article className="card reveal" id={id}>
       <div className="card-icon" aria-hidden="true">{icon}</div>
       {horizon ? <p className="card-tag">{horizon}</p> : null}
       <h3>{title}</h3>

@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/SiteChrome";
 import StudyApp from "@/components/StudyApp";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Offline Self Learning — The Real Paradigm",
@@ -15,7 +16,7 @@ export default function StudyPage() {
         title="Learn anywhere, even without internet"
         text="Sixty-eight structured lessons in six paths — including GitHub & Web Deployment — objective, simple explanation, example, practice on your own device, and check-yourself questions. Progress, streak and flashcards live on this device. Prepare once while online, then learn offline forever."
       />
-      <StudyApp />
+      <Suspense fallback={null}><StudyApp /></Suspense>
     </>
   );
 }

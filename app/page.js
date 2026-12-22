@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TopicCard } from "@/components/SiteChrome";
+import GlobalSearch from "@/components/GlobalSearch";
 import { cyberTopics, aiTopics, futureTopics } from "@/lib/content";
 
 function OrbitArt() {
@@ -51,6 +52,7 @@ export default function HomePage() {
             them. This app explains digital safety, networks and cyber careers in simple,
             honest language, with AI as a tool for defence.
           </p>
+          <GlobalSearch variant="hero" />
           <div className="cta-row">
             <Link className="btn btn-primary" href="/assistant">Open the Cyber AI App</Link>
             <Link className="btn btn-ghost" href="/basics">🖥 Computer Basics</Link>

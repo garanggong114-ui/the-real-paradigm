@@ -2,6 +2,8 @@ import Link from "next/link";
 import { PageHero } from "@/components/SiteChrome";
 import TechnologyExplorer from "@/components/TechnologyExplorer";
 import { techTopics, roadmaps } from "@/lib/technology";
+import { slugify } from "@/lib/slug";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Technology Library — The Real Paradigm",
@@ -21,7 +23,7 @@ export default function TechnologyPage() {
       <section className="block">
         <p className="eyebrow">Search &amp; explore</p>
         <h2>Find your <span className="gradient">technology</span></h2>
-        <TechnologyExplorer />
+        <Suspense fallback={null}><TechnologyExplorer /></Suspense>
       </section>
 
       <section className="block">
@@ -30,7 +32,7 @@ export default function TechnologyPage() {
         <p className="lead">A roadmap orders the skills so you never feel lost. Pick one path, learn one step at a time, build small projects, and keep a portfolio.</p>
         <div className="grid">
           {roadmaps.map((roadmap) => (
-            <article className="card reveal" key={roadmap.title}>
+            <article className="card reveal" key={roadmap.title} id={`roadmap-${slugify(roadmap.title)}`}>
               <div className="card-icon" aria-hidden="true">{roadmap.icon}</div>
               <h3>{roadmap.title}</h3>
               <ul className="check-list">

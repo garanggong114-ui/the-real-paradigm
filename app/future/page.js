@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero, TopicCard } from "@/components/SiteChrome";
 import { futureTopics } from "@/lib/content";
+import { slugify } from "@/lib/slug";
 
 export const metadata = {
   title: "Future Cyber — The Real Paradigm",
@@ -20,7 +21,7 @@ export default function FuturePage() {
         <h2>Six cyber frontiers <span className="gradient">to watch</span></h2>
         <div className="grid three">
           {futureTopics.map((topic) => (
-            <TopicCard key={topic.title} {...topic} />
+            <TopicCard key={topic.title} {...topic} id={slugify(topic.title)} />
           ))}
         </div>
       </section>

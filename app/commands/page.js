@@ -2,6 +2,8 @@ import Link from "next/link";
 import { PageHero, TopicCard } from "@/components/SiteChrome";
 import CommandsLibrary from "@/components/CommandsLibrary";
 import { commands, kaliTools } from "@/lib/commands";
+import { slugify } from "@/lib/slug";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Computer Commands — The Real Paradigm",
@@ -36,7 +38,7 @@ export default function CommandsPage() {
       <section className="block">
         <p className="eyebrow">Search &amp; copy</p>
         <h2>Find your <span className="gradient">command</span></h2>
-        <CommandsLibrary />
+        <Suspense fallback={null}><CommandsLibrary /></Suspense>
       </section>
 
       <section className="block">
@@ -49,7 +51,7 @@ export default function CommandsPage() {
         </p>
         <div className="grid three">
           {kaliTools.map((tool) => (
-            <TopicCard key={tool.title} {...tool} />
+            <TopicCard key={tool.title} {...tool} id={`kali-${slugify(tool.title)}`} />
           ))}
         </div>
       </section>

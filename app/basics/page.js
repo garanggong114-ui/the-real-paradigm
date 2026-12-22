@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/SiteChrome";
 import { basicsLessons, basicsGlossary } from "@/lib/basics";
+import { slugify } from "@/lib/slug";
 
 export const metadata = {
   title: "Computer Basics — The Real Paradigm",
@@ -21,7 +22,7 @@ export default function BasicsPage() {
         <h2>Ten lessons, <span className="gradient">step by step</span></h2>
         <div className="grid">
           {basicsLessons.map((lesson) => (
-            <article className="card reveal" key={lesson.step}>
+            <article className="card reveal" key={lesson.step} id={`basics-${slugify(lesson.title)}`}>
               <div className="step-num">{lesson.step}</div>
               <div className="card-icon" aria-hidden="true">{lesson.icon}</div>
               <h3>{lesson.title}</h3>
@@ -40,7 +41,7 @@ export default function BasicsPage() {
         <h2>Computer words to <span className="gradient">know</span></h2>
         <dl className="glossary">
           {basicsGlossary.map(([word, meaning]) => (
-            <div key={word}>
+            <div key={word} id={`word-${slugify(word)}`}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
             </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   studyPaths, allLessons, totalLessons, dailyLesson,
   flashcards, flashcardDecks, lessonNotes, allNotes,
@@ -38,6 +39,7 @@ function download(filename, text) {
 }
 
 export default function StudyApp() {
+  const searchParams = useSearchParams();
   const [state, setState] = useState(null); // null until localStorage read (avoids hydration mismatch)
   const [openPath, setOpenPath] = useState("basics");
   const [openLesson, setOpenLesson] = useState(null);
@@ -48,6 +50,31 @@ export default function StudyApp() {
   const [shuffled, setShuffled] = useState(false);
 
   useEffect(() => { setState(loadState()); }, []);
+  // Arriving from the global search bar: /study?lesson=<id> or /study?path=<id>
+  useEffect(() => {
+    const lessonId = searchParams.get("lesson");
+    const pathId = searchParams.get("path");
+    if (lessonId) {
+      const lesson = allLessons.find((l) => l.id === lessonId);
+      if (lesson) {
+        setOpenPath(lesson.pathId);
+        setOpenLesson(lesson.id);
+        setTimeout(() => {
+          document.getElementById(`lesson-${lesson.id}`)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 350);
+        return;
+      }
+    }
+    if (pathId && studyPaths.some((p) => p.id === pathId)) {
+      setOpenPath(pathId);
+      setOpenLesson(null);
+      setTimeout(() => {
+        document.getElementById("study-paths")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 350);
+    }
+  }, [searchParams]);
   useEffect(() => {
     if (state) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full/blocked */ }
   }, [state]);
@@ -189,7 +216,7 @@ export default function StudyApp() {
                   const isDone = doneSet.has(lesson.id);
                   const isOpen = openLesson === lesson.id;
                   return (
-                    <li key={lesson.id} className={`lesson ${isDone ? "done" : ""}`}>
+                    <li key={lesson.id} id={`lesson-${lesson.id}`} className={`lesson ${isDone ? "done" : ""}`}>
                       <button type="button" className="lesson-head" aria-expanded={isOpen}
                         onClick={() => openLessonAndRemember(path.id, lesson.id)}>
                         <span className="lesson-num">{isDone ? "✓" : i + 1}</span>

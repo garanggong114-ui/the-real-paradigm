@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero, TopicCard } from "@/components/SiteChrome";
 import { cyberTopics, aiTopics } from "@/lib/content";
+import { slugify } from "@/lib/slug";
 
 export const metadata = {
   title: "Cybertechnology — The Real Paradigm",
@@ -20,7 +21,7 @@ export default function AiPage() {
         <h2>The main fields of <span className="gradient">cybertechnology</span></h2>
         <div className="grid three">
           {cyberTopics.map((topic) => (
-            <TopicCard key={topic.title} {...topic} />
+            <TopicCard key={topic.title} {...topic} id={slugify(topic.title)} />
           ))}
         </div>
       </section>
@@ -41,7 +42,7 @@ export default function AiPage() {
         <p className="lead">Artificial intelligence is one tool inside cybertechnology — a fast helper for defenders, and sadly also misused by criminals. Learn both sides so you can protect yourself.</p>
         <div className="grid">
           {aiTopics.map((topic) => (
-            <TopicCard key={topic.title} {...topic} />
+            <TopicCard key={topic.title} {...topic} id={slugify(topic.title)} />
           ))}
         </div>
       </section>

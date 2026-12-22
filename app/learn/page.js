@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/SiteChrome";
 import { learningSteps, glossary } from "@/lib/content";
+import { slugify } from "@/lib/slug";
 
 export const metadata = {
   title: "Learn Cybertechnology — The Real Paradigm",
@@ -32,7 +33,7 @@ export default function LearnPage() {
         <h2>Six steps, <span className="gradient">one at a time</span></h2>
         <div className="grid three">
           {learningSteps.map((item) => (
-            <article className="card reveal" key={item.step}>
+            <article className="card reveal" key={item.step} id={`learn-${slugify(item.title)}`}>
               <div className="step-num">{item.step}</div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
@@ -56,7 +57,7 @@ export default function LearnPage() {
         <h2>Cyber words to <span className="gradient">know</span></h2>
         <dl className="glossary">
           {glossary.map(([word, meaning]) => (
-            <div key={word}>
+            <div key={word} id={`word-${slugify(word)}`}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
             </div>

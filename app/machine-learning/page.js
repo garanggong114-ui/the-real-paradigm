@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHero, TopicCard } from "@/components/SiteChrome";
 import MlSnippets from "@/components/MlSnippets";
 import { mlLessons, mlExamples, mlGlossary } from "@/lib/machineLearning";
+import { slugify } from "@/lib/slug";
 
 export const metadata = {
   title: "Machine Learning — The Real Paradigm",
@@ -22,7 +23,7 @@ export default function MachineLearningPage() {
         <h2>Ten lessons, <span className="gradient">step by step</span></h2>
         <div className="grid">
           {mlLessons.map((lesson) => (
-            <article className="card reveal" key={lesson.step}>
+            <article className="card reveal" key={lesson.step} id={`ml-${slugify(lesson.title)}`}>
               <div className="step-num">{lesson.step}</div>
               <div className="card-icon" aria-hidden="true">{lesson.icon}</div>
               <h3>{lesson.title}</h3>
@@ -42,7 +43,7 @@ export default function MachineLearningPage() {
         <h2>ML at work, <span className="gradient">especially in defence</span></h2>
         <div className="grid three">
           {mlExamples.map((example) => (
-            <TopicCard key={example.title} {...example} />
+            <TopicCard key={example.title} {...example} id={`ml-example-${slugify(example.title)}`} />
           ))}
         </div>
       </section>
@@ -61,7 +62,7 @@ export default function MachineLearningPage() {
         <h2>ML words to <span className="gradient">know</span></h2>
         <dl className="glossary">
           {mlGlossary.map(([word, meaning]) => (
-            <div key={word}>
+            <div key={word} id={`word-${slugify(word)}`}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
             </div>
