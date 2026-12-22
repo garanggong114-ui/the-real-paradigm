@@ -13,7 +13,7 @@ export default function StudyPage() {
       <PageHero
         eyebrow="Offline Self Learning"
         title="Learn anywhere, even without internet"
-        text="Fifty-one structured lessons in five paths — objective, simple explanation, example, practice on your own device, and check-yourself questions. Progress, streak and flashcards live on this device. Prepare once while online, then learn offline forever."
+        text="Sixty-eight structured lessons in six paths — including GitHub & Web Deployment — objective, simple explanation, example, practice on your own device, and check-yourself questions. Progress, streak and flashcards live on this device. Prepare once while online, then learn offline forever."
       />
       <StudyApp />
     </>

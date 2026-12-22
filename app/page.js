@@ -123,7 +123,7 @@ export default function HomePage() {
         <p className="eyebrow">Commands library</p>
         <h2>Windows, Linux, <span className="gradient">Kali &amp; more</span></h2>
         <p className="lead">
-          Search 155 computer commands — Windows CMD, PowerShell, Linux basics, Kali Linux,
+          Search 160 computer commands — Windows CMD, PowerShell, Linux basics, Kali Linux,
           networking, Git &amp; GitHub, Node/npm, VS Code and Python/ML — each in simple English with a
           copy button and a safety note.
         </p>

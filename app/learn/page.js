@@ -20,7 +20,7 @@ export default function LearnPage() {
         <h2>New to computers? Start with the basics</h2>
         <p>Ten short beginner lessons — hardware, files, keyboard, Windows, internet and safety — then the commands that control the computer.</p>
         <div className="cta-row">
-          <Link className="btn btn-primary" href="/study">📚 Offline Self Learning — 51 lessons</Link>
+          <Link className="btn btn-primary" href="/study">📚 Offline Self Learning — 68 lessons</Link>
           <Link className="btn btn-ghost" href="/basics">🖥 Computer Basics</Link>
           <Link className="btn btn-ghost" href="/commands">⌨ Computer Commands</Link>
           <Link className="btn btn-ghost" href="/machine-learning">🤖 Machine Learning</Link>
